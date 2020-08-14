@@ -14,4 +14,4 @@
 </Fields>
 ```
 5. Run the game once which is going to generate an assembly with the new fields
-6. Reference, use and compile your mod against the generated `\RimWorldWin64_Data\Managed\Assembly-CSharp_prepatched.dll`
+6. Reference and use `\RimWorldWin64_Data\Managed\Assembly-CSharp_prepatched.dll` in your mod. Compile against it too.
