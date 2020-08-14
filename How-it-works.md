@@ -8,7 +8,7 @@ In short, it abuses ReflectionOnly assemblies to hide and duplicate code and res
 * The earliest entry point for a mod in RimWorld is during Mod instance creation. This happens after all game AND mod assemblies are loaded.
 
 ## Startup timeline
-(As assemblies/types are duplicated during runtime I'm going to denoted them by (1) and (2))  
+(As assemblies/types are duplicated during runtime I'm going to denote them by (1) and (2))  
 * RimWorld process starts
 * Unity loads Assembly-CSharp(1), caches RW's Unity component types: Verse.Root_Entry(1), Verse.Root_Play(1), etc.
 * Control is handed over to RW
