@@ -36,6 +36,7 @@ Rewriting and patching is handled using dnlib. Prepatcher orchestrates the last 
   * Prepatcher(2) runs, detects that it's (2) and doesn't do anything anymore
   * All other mods(2) init and run as if nothing happened
 * The only place where anything (1) is referenced after duplication is in Unity's internal caches (second starting step)  
-When a user chooses to load a map, Verse.Root_Play.Start(1) but it's empty
-* Verse.Root_Play.Update(1) runs  
-It's patched to do the same thing as Verse.Root_Entry.Update(1) (i.e. transfer control to (2) code)
+* When a user chooses to load a map: 
+  * Verse.Root_Play.Start(1) runs but it's empty
+  * Verse.Root_Play.Update(1) runs
+    * It's patched to do the same thing as Verse.Root_Entry.Update(1) (i.e. transfer control to (2) code)
