@@ -1,4 +1,4 @@
-The mod's goal is to rewrite the game's assemblies at runtime, potentially applying patches useful to other mods and then swapping the assemblies in place without disrupting the starting sequence too much.
+The mod's goal is to rewrite the game's assemblies at runtime during the game's startup, potentially applying patches useful to other mods and then swapping the assemblies in place without disrupting the starting sequence too much.
 
 Rewriting and patching is handled using dnlib. Prepatcher orchestrates the last step.
 
@@ -6,7 +6,7 @@ Rewriting and patching is handled using dnlib. Prepatcher orchestrates the last 
 * The game process shouldn't need to restart as this isn't user friendly
 * The earliest entry point for a mod in RimWorld is during Mod instance creation. This happens after all game AND mod assemblies are loaded.
 
-## Start-up timeline
+## Startup timeline
 (As assemblies/types are duplicated during runtime I'm going to denoted them by (1) and (2))  
 (Sorry if this looks convoluted but linearising ideas using language is hard, the principle here is simple)
 * RimWorld process starts
