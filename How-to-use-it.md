@@ -9,7 +9,7 @@
 4. Define the new fields in the XML file. Example contents:
 ```
 <Fields>
-        <Field Name="myModInt" OfType="System.Int32" InType="Verse.Pawn"/>
+        <Field Name="myModInt" OfType="System.Int32" InType="Verse.Pawn" IsStatic="True"/>
         <Field Name="myModComp" OfType="MyMod.MapComp" InType="Verse.Map"/>
 </Fields>
 ```
