@@ -1,6 +1,7 @@
 The mod's goal is to rewrite the game's assemblies at runtime during the game's startup, potentially applying patches useful to other mods and then swapping the assemblies in place without disrupting the starting sequence too much.
 
-Rewriting and patching is handled using dnlib. Prepatcher orchestrates the last step.
+Rewriting and patching is handled using dnlib. Prepatcher orchestrates the last step.  
+In short, it abuses ReflectionOnly assemblies to hide and duplicate code and restart the game in-place. The longer explanation is below.
 
 ## Constraints
 * The game process shouldn't need to restart as this isn't user friendly
@@ -8,7 +9,6 @@ Rewriting and patching is handled using dnlib. Prepatcher orchestrates the last 
 
 ## Startup timeline
 (As assemblies/types are duplicated during runtime I'm going to denoted them by (1) and (2))  
-(Sorry if this looks convoluted but linearising ideas using language is hard, the principle here is simple)
 * RimWorld process starts
 * Unity loads Assembly-CSharp(1), caches RW's Unity component types: Verse.Root_Entry(1), Verse.Root_Play(1), etc.
 * Control is handed over to RW
