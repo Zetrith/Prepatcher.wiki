@@ -6,7 +6,7 @@
 1. Follow the user steps above
 2. In your mod's root directory, add a Prepatches folder (analogous to Assemblies, Defs, etc)
 3. There, create a `Fields.xml` file for the field definitions
-4. Define the new fields in the XML file. Example contents:
+4. Define the new fields in the XML file. Example contents (the used attributes are all the currently available):
 ```
 <Fields>
         <Field Name="myModString" FieldType="System.String" TargetType="Verse.Pawn" IsStatic="True"/>
