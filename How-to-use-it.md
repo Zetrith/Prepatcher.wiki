@@ -9,9 +9,19 @@
 4. Define the new fields in the XML file. Example contents:
 ```
 <Fields>
-        <Field Name="myModInt" OfType="System.Int32" InType="Verse.Pawn" IsStatic="True"/>
-        <Field Name="myModComp" OfType="MyMod.MapComp" InType="Verse.Map"/>
+        <Field Name="myModInt" FieldType="System.Int32" TargetType="Verse.Pawn" IsStatic="True" DefaultValue="-1"/>
+        <Field Name="myModComp" FieldType="MyMod.MapComp" TargetType="Verse.Map"/>
 </Fields>
 ```
 5. Run the game once which is going to generate an assembly with the new fields
 6. Reference and use `\RimWorldWin64_Data\Managed\Assembly-CSharp_prepatched.dll` in your mod. Compile against it too.
+
+The type format is the same as for Reflection:
+* For nested types: `Verse.SituationalThoughtHandler+CachedSocialThoughts`
+* Generics (arity after backtick): ``System.Collections.Generic.List`1[System.Int32]``
+* Arrays: `System.String[]`
+
+### Default values
+The default values are parsed using RimWorld's `ParseHelper` which handles only primitives and some value types.  
+An unspecified default value uses `default(T)`. `DefaultValue=""` for a string specifies an empty string.  
+For class types, `DefaultValue="new()"` is a special case and creates an instance with the default constructor if it exists.
