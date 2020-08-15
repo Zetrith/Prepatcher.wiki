@@ -23,6 +23,6 @@ The type format is the same as for Reflection:
 * Arrays: `System.String[]`
 
 ### Default values
-The default values can be `string`s or value-type primitives excluding `decimal`.  
+For class types, `DefaultValue="new()"` is a special case and creates an instance with the default constructor if it exists.  
+Otherwise default values can be specified for fields of type: `string` or value-type primitive excluding `decimal`.  
 An unspecified default value means `default(T)`. `DefaultValue=""` for a string specifies an empty string.  
-For class types, `DefaultValue="new()"` is a special case and creates an instance with the default constructor if it exists.
