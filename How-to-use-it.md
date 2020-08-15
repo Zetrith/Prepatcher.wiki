@@ -9,7 +9,8 @@
 4. Define the new fields in the XML file. Example contents:
 ```
 <Fields>
-        <Field Name="myModInt" FieldType="System.Int32" TargetType="Verse.Pawn" IsStatic="True" DefaultValue="-1"/>
+        <Field Name="myModString" FieldType="System.String" TargetType="Verse.Pawn" IsStatic="True"/>
+        <Field Name="myModInt" FieldType="System.Int32" TargetType="Verse.Pawn" DefaultValue="-1"/>
         <Field Name="myModComp" FieldType="MyMod.MapComp" TargetType="Verse.Map"/>
 </Fields>
 ```
