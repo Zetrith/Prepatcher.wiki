@@ -23,5 +23,5 @@ The type format is the same as for Reflection:
 * Arrays: `System.String[]`
 
 ### Default values
-For class types, `DefaultValue="new()"` is a special case and creates an instance with the default constructor if it exists.  
-Otherwise default values can be specified for fields of type: `string` or value-type primitive excluding `decimal`.
+`DefaultValue="new()"` is a special case and creates an instance with the default constructor if it exists.  
+Otherwise default values can be specified for strings and the value-types parsed by RW's ParseHelper.
