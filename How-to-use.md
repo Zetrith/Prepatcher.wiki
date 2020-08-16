@@ -24,4 +24,4 @@ The type format is the same as for Reflection:
 
 ### Default values
 `DefaultValue="new()"` is a special case and creates an instance with the default constructor if it exists.  
-Otherwise default values can be specified for strings and the value-types parsed by RW's ParseHelper.
+Otherwise default values can be specified for `string`s and the value-types parsed by RW's `ParseHelper`.
