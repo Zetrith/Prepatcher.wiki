@@ -1,6 +1,6 @@
 The mod's goal is to rewrite the game's assemblies at runtime during the game's startup, potentially applying patches useful to other mods and then swapping the assemblies in place without disrupting the starting sequence too much.
 
-Rewriting and patching is handled using dnlib. Prepatcher orchestrates the last step.  
+Rewriting and patching is handled using Mono.Cecil. Prepatcher orchestrates the last step.  
 In short, it abuses ReflectionOnly assemblies to hide and duplicate code and restart the game in-place. The longer explanation is below.
 
 ## Constraints
@@ -18,7 +18,7 @@ In short, it abuses ReflectionOnly assemblies to hide and duplicate code and res
     * The Harmony mod(1) runs, patches VersionControl.DrawInfoInCorner
     * Prepatcher(1) runs:
 	  * Collects data about new fields from mod files
-	  * Creates Assembly-CSharp(2) using dnlib (this also contains the new fields)
+	  * Creates Assembly-CSharp(2) using Cecil (this also contains the new fields)
 	  * Sets Assembly-CSharp(1) as ReflectionOnly
       * Loads Assembly-CSharp(2)
 	  * Caches Assembly-CSharp(2) on disk as `Assembly-CSharp_prepatched.dll`
