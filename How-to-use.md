@@ -18,7 +18,7 @@
 6. Reference and use `\RimWorldWin64_Data\Managed\Assembly-CSharp_prepatched.dll` in your mod. Compile against it too.
 
 The type format is the same as for Reflection:
-* For nested types: `Verse.SituationalThoughtHandler+CachedSocialThoughts`
+* Nested types: `Verse.SituationalThoughtHandler+CachedSocialThoughts`
 * Generics (arity after backtick): ``System.Collections.Generic.List`1[System.Int32]``
 * Arrays: `System.String[]`
 
