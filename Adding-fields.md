@@ -65,7 +65,7 @@ private static extern ref int GenericsDontMatch<T, U>(TargetGeneric3<T, U, U> ta
 ```
 
 ### Injections
-New fields can be populated with components of the target type using injections.
+New fields can be automatically populated with components of the target type using injections.
 
 ```cs
 [PrepatcherField]
