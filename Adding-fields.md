@@ -32,7 +32,7 @@ public TargetClass {
 
 With the accessor patched into looking like:
 ```cs
-public static extern ref int MyInt(this TargetClass target) {
+public static ref int MyInt(this TargetClass target) {
     return ref target.MyIntField.
 }
 ```
