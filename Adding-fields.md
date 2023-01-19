@@ -92,3 +92,5 @@ So the field is set once and quickly accessible using the accessor. The actual i
 Currently supported components:
 - `Verse.ThingComp` on `Verse.ThingWithComps`
 - `Verse.MapComponent` on `Verse.Map`
+- `Verse.GameComponent` on `Verse.Game`
+- `RimWorld.Planet.WorldComponent` on `RimWorld.Planet.World`
