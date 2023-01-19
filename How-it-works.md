@@ -19,10 +19,10 @@ In short, it abuses ReflectionOnly assemblies to hide and duplicate code and res
     * Prepatcher(1) runs:
       * Empties Verse.Root_*.Start(1), Verse.Root.OnGUI(1) using Harmony
       * Patches Verse.Root_*.Update(1)
-      * Creates Assembly-CSharp(2) using Cecil and applies all patches
+      * Starts creating Assembly-CSharp(2) using Cecil and applies all patches
       * Serializes the Cecil assemblies into byte[]
       * Sets all mod assemblies(1), Assembly-CSharp(1) and internal MonoMod assemblies(1) as ReflectionOnly (this effectively hides them)
-      * Loads Assembly-CSharp(2) and mod assemblies(2) (all mods have to be reloaded so they depend on Assembly-CSharp(2) and not (1))
+      * Loads Assembly-CSharp(2) and mod assemblies(2) (all transitive dependents of rewritten assemblies need to be reloaded)
       * Aborts the loading thread
 * The patched Verse.Root_Entry.Update(1) runs (on the main thread):
   * Destroys RW's Unity components(1)
