@@ -94,3 +94,8 @@ Currently supported components:
 - `Verse.MapComponent` on `Verse.Map`
 - `Verse.GameComponent` on `Verse.Game`
 - `RimWorld.Planet.WorldComponent` on `RimWorld.Planet.World`
+
+### Compatibility
+Field addition is purely additive and poses almost no compatibility issues.
+
+It can only create problems in very specific situations. For example, if another piece of code depends on the exact number of fields in a class or somehow indexes fields by their position from the end of a class's field list.
