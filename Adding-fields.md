@@ -12,11 +12,11 @@ The method above is called the accessor of the new field. Let's go through its p
 - `public` (optional), any access modifier is allowed
 - `static` (required), an instance method wouldn't make much sense
 - `extern` (required), makes it so the definition doesn't need a body
-- `ref` (optional), allows the method to act as a setter, you should always need it unless you are doing Injections
+- `ref` (optional), allows the method to act as a setter, you should always need it unless you are doing [injections](https://github.com/Zetrith/Prepatcher/wiki/Adding-fields#injections)
 - `int` (example), the field type
 - `MyInt` (example), accessor name
 - `this` (optional), makes the method an extension method, not required but very convenient
-- `TargetClass` (example), the target class where the new field is added
+- `TargetClass` (example), the target class where the new field is added (struct targets should be byref, like `ref TargetStruct`)
 
 Aaccessor methods are currently searched for only in static classes.
 
