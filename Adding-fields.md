@@ -16,7 +16,7 @@ The method above is called the accessor of the new field. Let's go through its p
 - `int` (example), the field type
 - `MyInt` (example), accessor name
 - `this` (optional), makes the method an extension method, not required but very convenient
-- `TargetClass` (example), the target class where the new field is added (struct targets should be byref, like `ref TargetStruct`)
+- `TargetClass` (example), the target class where the new field is added (struct targets should be byref: `ref TargetStruct`)
 
 Aaccessor methods are currently searched for only in static classes.
 
