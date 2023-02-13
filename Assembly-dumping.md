@@ -5,5 +5,5 @@ Pass a
 cmd line argument to RimWorld's process to dump all assemblies rewritten by Prepatcher during loading to the given directory. The path is relative to the game's working directory.
 
 Pass
-`-dumpandexit`
-to close the game right after Prepatcher finishes rewriting.
+`-patchandexit`
+to close the game after Prepatcher finishes rewriting.
