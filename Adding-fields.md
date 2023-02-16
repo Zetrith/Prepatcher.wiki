@@ -67,6 +67,27 @@ private static extern ref List<T> GenericInstance<T>(TargetGeneric<int> target);
 private static extern ref int GenericsDontMatch<T, U>(TargetGeneric3<T, U, U> target);
 ```
 
+### Default values
+The `DefaultValue` and `ValueInitializer` attributes can be used to specify the initial value assigned to a field during object construction.
+```cs
+[PrepatcherField]
+[DefaultValue(1)]
+public static extern ref int MyInt(this TargetClass target);
+
+[PrepatcherField]
+[ValueInitializer(nameof(MyObjectInitializer))]
+public static extern ref SomeObject MyObject(this TargetClass target);
+
+private static SomeObject MyObjectInitializer(TargetClass target) {
+    return new SomeObject(target);
+}
+```
+`DefaultValue` is useful for simple constant defaults. It accepts numerical primitives and strings.
+
+`ValueInitializer` takes the name of a method whose result becomes the initial value of the field. The method can be parameterless or have one parameter accepting the target object. The method is searched for in the class of the accessor.
+
+Initial values are assigned only once, essentially by postfixing every constructor in the target class (unless it delegates to another constructor using `this(...)` so the value isn't assigned twice).
+
 ### Injections
 New fields can be automatically populated with components of the target type using injections.
 
