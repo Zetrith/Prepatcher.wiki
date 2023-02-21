@@ -7,3 +7,9 @@ cmd line argument to RimWorld's process to dump all assemblies rewritten by Prep
 Pass
 `-patchandexit`
 to close the game after Prepatcher finishes rewriting.
+
+Other arguments:
+
+`-noprestarter` disables the Prestarter mod manager
+
+`-verbose` enables detailed logging of the patching process
