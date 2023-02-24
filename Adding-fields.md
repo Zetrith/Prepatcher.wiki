@@ -11,7 +11,7 @@ The method above is called the accessor of the new field. Let's go through its p
 - `[PrepatcherField]` (required), the attribute by which Prepatcher finds the accessor
 - `public` (optional), any access modifier is allowed
 - `static` (required), an instance method wouldn't make much sense
-- `extern` (required), makes it so the definition doesn't need a body
+- `extern` (optional), makes it so the definition doesn't need a body
 - `ref` (optional), allows the method to act as a setter, you should always need it unless you are doing [injections](https://github.com/Zetrith/Prepatcher/wiki/Adding-fields#injections)
 - `int` (example), the field type
 - `MyInt` (example), accessor name
