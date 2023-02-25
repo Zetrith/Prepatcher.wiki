@@ -110,6 +110,8 @@ public void InitializeComps() {
 ```
 So the field is set once and quickly accessible using the accessor. The actual implementation is a bit more complicated to handle inheritance properly.
 
+Small caveat: at the moment, the assignment operations are added at the end of the respective component initialization methods by Prepatcher during its patching cycle. Importantly, this means that they effectively run before any Harmony postfixes. Any components added "manually" by postfixing (and not in XML or a transpiler) won't get injected.
+
 Currently supported components:
 - `Verse.ThingComp` on `Verse.ThingWithComps`
 - `Verse.MapComponent` on `Verse.Map`
