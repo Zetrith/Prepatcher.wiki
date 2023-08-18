@@ -10,6 +10,4 @@ to close the game after Prepatcher finishes rewriting.
 
 Other arguments:
 
-`-noprestarter` disables the Prestarter mod manager
-
 `-verbose` enables detailed logging of the patching process
