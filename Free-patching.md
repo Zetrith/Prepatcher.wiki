@@ -30,3 +30,26 @@ The methods are called in the order of the mod list.
 This is an advanced feature, you are on your own and no support is provided. Creating incompatibilities with other mods and breaking the game is very easy to achieve using this tool but at the same time it is very powerful.
 
 It exists because Prepatcher's current API is fairly minimal. It is meant to be used mostly for experimentation.
+
+### FreePatchAll attribute
+In addition to the `FreePatch` attribute, a `FreePatchAll` attribute is available which works the same way but gets called with every patchable assembly that Prepatcher processes.
+
+The patchable assemblies are: all mod assemblies and RimWorld's Assembly-CSharp.dll.
+
+System assemblies (Unity and .NET assemblies from `RimWorldWin64_Data/Managed`) are not patchable.
+
+An example:
+```cs
+[FreePatchAll]
+static bool PatchFieldStores(ModuleDefinition module)
+{
+    if (module.Name != "Assembly-CSharp.dll")
+        return false;
+    // Do patches on Assembly-CSharp.dll...
+    return true;
+}
+```
+
+All free patches can optionally return a `bool` signifying whether the free patch modified the given assembly. A `void` return type is treated like returning `true`.
+
+This is a performance hint: if an assembly is not modified Prepatcher doesn't have to serialize it which speeds up loading.
