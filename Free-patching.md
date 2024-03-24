@@ -41,7 +41,7 @@ System assemblies (Unity and .NET assemblies from `RimWorldWin64_Data/Managed`) 
 An example:
 ```cs
 [FreePatchAll]
-static bool PatchFieldStores(ModuleDefinition module)
+static bool RewriteAssembly(ModuleDefinition module)
 {
     if (module.Name != "Assembly-CSharp.dll")
         return false;
